@@ -67,10 +67,10 @@ function calcular() {
     if (clientes <= 500) { valor = 450; faixa = "1 a 500"; }
     else if (clientes <= 1000) { valor = 700; faixa = "501 a 1.000"; }
     else if (clientes <= 2000) { valor = 1000; faixa = "1.001 a 2.000"; }
-    else if (clientes <= 2500) { valor = 1200; faixa = "2.001 a 2.500"; }
+    else if (clientes <= 3000) { valor = 1200; faixa = "2.001 a 3.000"; }
     else { 
       valor = 1200 + (clientes * 0.20);
-      faixa = "Acima de 2.500 (+ R$ 0,20 por cliente - Sobre Total)"; 
+      faixa = "Acima de 3.000 (+ R$ 0,20 por cliente - Sobre Total)"; 
     }
   } else if (tipoServico === "unificacao") {
     nomeServico = "Unificação de Bases";
