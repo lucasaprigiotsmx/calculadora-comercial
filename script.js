@@ -74,13 +74,13 @@ function calcular() {
     }
   } else if (tipoServico === "unificacao") {
     nomeServico = "Unificação de Bases";
-    if (clientes <= 500) {
+    if (clientes <= 100) {
       valor = 450;
-      faixa = "Base inicial (até 500 clientes)";
+      faixa = "Base inicial (até 100 clientes)";
     } else {
-      const excedente = clientes - 500;
+      const excedente = clientes - 100;
       valor = 450 + (excedente * 0.20);
-      faixa = `Excedente a 500 clientes (+ R$ 0,20 un.)`;
+      faixa = `Excedente a 100 clientes (+ R$ 0,20 un.)`;
       if (valor >= 4500) {
         valor = 4500;
         tetoAtingido = true;
