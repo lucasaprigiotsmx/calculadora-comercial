@@ -78,9 +78,8 @@ function calcular() {
       valor = 450;
       faixa = "Base inicial (até 100 clientes)";
     } else {
-      const excedente = clientes - 100;
-      valor = 450 + (excedente * 0.20);
-      faixa = `Excedente a 100 clientes (+ R$ 0,20 un.)`;
+      valor = 450 + (clientes * 0.20);
+      faixa = `Acima de 100 clientes (+ R$ 0,20 por cliente - Sobre Total)`;
       if (valor >= 4500) {
         valor = 4500;
         tetoAtingido = true;
