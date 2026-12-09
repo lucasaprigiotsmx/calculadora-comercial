@@ -19,7 +19,6 @@ function atualizarFormulario() {
   const gridDinamico = document.getElementById("grid-dinamico");
   const labelClientes = document.getElementById("label-clientes");
   const inputClientes = document.getElementById("clientes");
-  const avisoTitulos = document.getElementById("avisoTitulos");
 
   if (tipo === "importacao") {
     boxComplexidade.style.display = "block";
@@ -32,11 +31,9 @@ function atualizarFormulario() {
   if (tipo === "titulos_bancarios") {
     labelClientes.textContent = "Quantidade de títulos (em aberto)";
     inputClientes.placeholder = "Ex.: 1000";
-    avisoTitulos.classList.remove("hidden");
   } else {
     labelClientes.textContent = "Quantidade de clientes";
     inputClientes.placeholder = "Ex.: 750";
-    avisoTitulos.classList.add("hidden");
   }
 }
 
