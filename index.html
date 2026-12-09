@@ -26,6 +26,7 @@
             <option value="importacao">Importação de Dados (Sistema Terceiro -> SGP)</option>
             <option value="migracao_pop">Migração de POP (SGP -> SGP)</option>
             <option value="unificacao">Unificação/SVA (SGP + SGP)</option>
+            <option value="titulos_bancarios">Importação de Títulos Bancários (Histórico Financeiro)</option>
           </select>
         </div>
 
@@ -42,9 +43,14 @@
             </select>
           </div>
           <div class="field">
-            <label for="clientes">Quantidade de clientes</label>
+            <label for="clientes" id="label-clientes">Quantidade de clientes</label>
             <input type="number" id="clientes" min="1" value="1000" placeholder="Ex.: 750">
           </div>
+        </div>
+
+        <div id="avisoTitulos" class="info-alert hidden">
+          <strong>ℹ Regras — Importação de Títulos Bancários</strong>
+          <p>Cobrança aplicada apenas para <strong>títulos em aberto</strong> (vínculo estrito via <strong>CPF/CNPJ</strong> já cadastrado no SGP). Caso o cliente também contrate importação de clientes, paga somente pela quantidade de clientes — utilize a modalidade <strong>Importação de Dados</strong>.</p>
         </div>
 
         <button type="button" class="calculate-button" onclick="calcular()">
@@ -76,7 +82,7 @@
         </div>
         <div class="details">
           <div class="detail">
-            <span>Clientes na Base</span>
+            <span id="labelClientesResultado">Clientes na Base</span>
             <strong id="clientesResultado">-</strong>
           </div>
           <div class="detail">

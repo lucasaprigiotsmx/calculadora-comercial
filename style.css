@@ -68,9 +68,15 @@ body {
 .detail strong { font-size: 15px; color: var(--text-main); font-weight: 600; }
 
 /* ALERT */
-.negotiation-alert { margin-top: 25px; padding: 18px; border-radius: 10px; background: rgba(232, 100, 27, 0.05); border: 1px solid rgba(232, 100, 27, 0.2); border-left: 4px solid var(--color-brand); color: var(--text-main); }
-.negotiation-alert strong { display: block; margin-bottom: 6px; color: var(--color-brand); font-family: var(--font-heading); font-size: 16px; }
-.negotiation-alert p { font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.negotiation-alert,
+.info-alert { margin-top: 20px; padding: 16px 18px; border-radius: 10px; background: rgba(232, 100, 27, 0.06); border: 1px solid rgba(232, 100, 27, 0.22); border-left: 4px solid var(--color-brand); color: var(--text-main); }
+.negotiation-alert { margin-top: 25px; padding: 18px; }
+.negotiation-alert > strong,
+.info-alert > strong { display: block; margin-bottom: 6px; color: var(--color-brand); font-family: var(--font-heading); font-size: 15px; }
+.negotiation-alert > strong { font-size: 16px; }
+.negotiation-alert p,
+.info-alert p { font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.info-alert p strong { color: var(--text-main); }
 
 /* FOOTER */
 footer { text-align: center; color: #555555; font-size: 13px; margin-top: 30px; font-weight: 500; }

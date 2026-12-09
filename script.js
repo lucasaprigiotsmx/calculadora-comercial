@@ -17,6 +17,9 @@ function atualizarFormulario() {
   const tipo = document.getElementById("tipo_servico").value;
   const boxComplexidade = document.getElementById("box-complexidade");
   const gridDinamico = document.getElementById("grid-dinamico");
+  const labelClientes = document.getElementById("label-clientes");
+  const inputClientes = document.getElementById("clientes");
+  const avisoTitulos = document.getElementById("avisoTitulos");
 
   if (tipo === "importacao") {
     boxComplexidade.style.display = "block";
@@ -25,6 +28,16 @@ function atualizarFormulario() {
     boxComplexidade.style.display = "none";
     gridDinamico.style.gridTemplateColumns = "1fr"; // Ocupa a linha toda
   }
+
+  if (tipo === "titulos_bancarios") {
+    labelClientes.textContent = "Quantidade de títulos (em aberto)";
+    inputClientes.placeholder = "Ex.: 1000";
+    avisoTitulos.classList.remove("hidden");
+  } else {
+    labelClientes.textContent = "Quantidade de clientes";
+    inputClientes.placeholder = "Ex.: 750";
+    avisoTitulos.classList.add("hidden");
+  }
 }
 
 function calcular() {
@@ -32,7 +45,11 @@ function calcular() {
   let clientes = Number(document.getElementById("clientes").value);
 
   if (!clientes || clientes < 1) {
-    alert("Informe uma quantidade válida de clientes.");
+    alert(
+      tipoServico === "titulos_bancarios"
+        ? "Informe uma quantidade válida de títulos."
+        : "Informe uma quantidade válida de clientes."
+    );
     return;
   }
 
@@ -85,6 +102,15 @@ function calcular() {
         tetoAtingido = true;
       }
     }
+  } else if (tipoServico === "titulos_bancarios") {
+    nomeServico = "Títulos Bancários (Histórico Financeiro)";
+    if (clientes <= 100) {
+      valor = 450;
+      faixa = "Base inicial (até 100 títulos)";
+    } else {
+      valor = 450 + (clientes * 0.10);
+      faixa = "Acima de 100 títulos (+ R$ 0,10 por título - Sobre Total)";
+    }
   }
 
   const valorSugeridoInicial = valor * 0.95; // 5% Desconto
@@ -92,6 +118,7 @@ function calcular() {
 
   resultData = {
     nomeServico: nomeServico,
+    ehTitulos: tipoServico === "titulos_bancarios",
     clientes: clientes.toLocaleString("pt-BR"),
     valorBruto: moeda(valor),
     valorSugeridoInicial: moeda(valorSugeridoInicial),
@@ -102,6 +129,8 @@ function calcular() {
   document.getElementById("badgeComplexidade").textContent = nomeServico;
   document.getElementById("valorSugerido").textContent = resultData.valorBruto;
   document.getElementById("valorSugeridoInicial").textContent = resultData.valorSugeridoInicial;
+  document.getElementById("labelClientesResultado").textContent =
+    resultData.ehTitulos ? "Títulos em Aberto" : "Clientes na Base";
   document.getElementById("clientesResultado").textContent = resultData.clientes;
   document.getElementById("faixaResultado").textContent = faixa;
   document.getElementById("valorMaximoPermitido").textContent = resultData.valorMaximoPermitido;
@@ -113,7 +142,9 @@ function calcular() {
 
 function copiarResultado() {
   if (!resultData.valorBruto) return;
-  const texto = `Proposta de Serviços TSMX\nModalidade: ${resultData.nomeServico}\nBase de Assinantes: ${resultData.clientes} clientes\n\nValor Bruto: ${resultData.valorBruto}\nDesconto Sugerido (5%): ${resultData.valorSugeridoInicial}\nDesconto Máximo Permitido (15%): ${resultData.valorMaximoPermitido}`;
+  const labelBase = resultData.ehTitulos ? "Quantidade de Títulos" : "Base de Assinantes";
+  const unidadeTexto = resultData.ehTitulos ? "títulos" : "clientes";
+  const texto = `Proposta de Serviços TSMX\nModalidade: ${resultData.nomeServico}\n${labelBase}: ${resultData.clientes} ${unidadeTexto}\n\nValor Bruto: ${resultData.valorBruto}\nDesconto Sugerido (5%): ${resultData.valorSugeridoInicial}\nDesconto Máximo Permitido (15%): ${resultData.valorMaximoPermitido}`;
   
   navigator.clipboard.writeText(texto).then(() => {
     alert("Resumo comercial copiado com sucesso! Você pode colar direto na proposta ou WhatsApp do cliente.");
