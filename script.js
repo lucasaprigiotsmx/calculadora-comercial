@@ -73,7 +73,7 @@ function calcular() {
       faixa = "Acima de 2.500 (+ R$ 0,20 por cliente - Sobre Total)"; 
     }
   } else if (tipoServico === "unificacao") {
-    nomeServico = "Unificação de Bases";
+    nomeServico = "Unificação/SVA";
     if (clientes <= 100) {
       valor = 450;
       faixa = "Base inicial (até 100 clientes)";
